@@ -1,4 +1,4 @@
-import datetime
+from datetime import datetime, date
 
 # == INSTRUCTIONS ==
 #
@@ -53,6 +53,9 @@ class Greeter():
 #   > animal
 #   <Animal object at 0x7f8b8c0b8e80>
 
+class Animal(): 
+    def animal(self):
+        animal = Animal()
 
 
 # Class name: Vehicle
@@ -66,6 +69,9 @@ class Greeter():
 #   > vehicle
 #   <Vehicle object at 0x7f8b8c0b8e80>
 
+class Vehicle(): 
+    def vehicle(self):
+        vehicle = Vehicle()
 
 
 # Class name: Cat
@@ -81,7 +87,10 @@ class Greeter():
 #   > cat.speak()
 #   'miaow'
 
-
+class Cat():
+    def speak(self):
+        speak = Cat()
+        return "miaow"
 
 # Class name: Dog
 # Purpose: woofs at the user
@@ -96,6 +105,10 @@ class Greeter():
 #   > dog.speak()
 #   'woof'
 
+class Dog():
+    def speak(self):
+        speak = Dog()
+        return "woof"
 
 
 # Class name: StringFormatter
@@ -116,6 +129,12 @@ class Greeter():
 #   > string_formatter.lower_case('HELLO')
 #   'hello'
 
+class StringFormatter():
+    def block_caps(self, string1):
+        return string1.upper()
+    def lower_case(self, string2):
+        return string2.lower() 
+string_formatter = StringFormatter()
 
 
 # Class name: Calculator
@@ -146,6 +165,16 @@ class Greeter():
 #   > calculator.divide(6, 2)
 #   3.0
 
+class Calculator():
+    def add(self, num1, num2):
+        return num1 + num2
+    def multiply(self, num3, num4):
+        return num3 * num4
+    def subtract(self, num5, num6):
+        return num5 - num6
+    def divide(self, num7, num8): 
+        return num7 / num8
+calculator = Calculator()
 
 
 # Class name: Apprentice
@@ -172,6 +201,13 @@ class Greeter():
 #   > apprentice.format_details()
 #   'Rita Smith, June 2030'
 
+class Apprentice(): 
+    def __init__(self, name, cohort):
+        self.name = name
+        self.cohort = cohort
+    def format_details(self):
+        return f"{self.name}, {self.cohort}"
+# apprentice = Apprentice()      remember I dont need this with __init__ 
 
 
 # Class name: Cohort
@@ -205,5 +241,16 @@ class Greeter():
 #   > cohort.calculate_duration()
 #   92
 
-
+class Cohort():
+    def __init__(self, name, start_date, end_date):
+        self.name = name
+        self.start_date = datetime.strptime(start_date, "%Y-%m-%d").date()
+        self.end_date = datetime.strptime(end_date, "%Y-%m-%d").date()
+    def calculate_duration(self):
+        d1 = self.start_date
+        d2 = self.end_date
+        
+        duration = d2 - d1
+        return duration.days
+        # print(type(d1))
 
